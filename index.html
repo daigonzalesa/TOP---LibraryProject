@@ -11,6 +11,42 @@
 <body>
     <header>
         <button id="new-book">New Book</button>
+
+        <dialog id="book-modal">
+            <form id="form-modal">
+                <h2>Add A New Book</h2>
+
+                <div class="form-group">
+                    <label for="book-title">Title:</label>
+                    <input type="text" id="book-title" name="Title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="book-author">Author:</label>
+                    <input type="text" id="book-author" name="Author" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="number-pages">Number of Pages:</label>
+                    <input type="number" id="number-pages" name="Pages">
+                </div>
+
+                <div class="form-group">
+                    <label for="book-language">Language:</label>
+                    <input type="text" id="book-language" name="Language" required>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="isRead" name="read-status">
+                    <label for="isRead">I have read this book</label>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" id="submit-btn">Add Book</button>
+                    <button type="button" id="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </dialog>
     </header>
     
     <main>
