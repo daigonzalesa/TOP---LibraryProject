@@ -1,28 +1,34 @@
-const myLibrary = [];
 
 //DOM stuff
 const container = document.querySelector("#library-container");
-const newbookBtn=document.querySelector("#new-book");
+const newbookBtn=document.querySelector("#new-book-btn");
 const cancelbookBtn=document.querySelector("#cancel-btn");
 const bookForm=document.querySelector("#form-modal");
 const bookDialog=document.querySelector("#book-modal");
 
 //Object Constructor
-function Book(title, author, pages, language, isRead) 
+function Book(title, author, pages, language, isRead, ID) 
 {
     this.title = title;
     this.author = author;
     this.pages = pages;
     this.language = language;
     this.isRead = isRead;
+    this.ID=ID;
 }
+
+const myLibrary = [
+    new Book("A Little Life", "Hanya Yanagihara", 738, "English", true, 1),
+    new Book("Salvar el Fuego", "Guillermo Arraiga", 664, "Spanish", true, 2),
+];
+
+displayBooks();
 
 function addBookToLibrary (title, author, pages, language, isRead) 
 {
   const newBook = new Book (title, author, pages, language, isRead);
   newBook.ID=crypto.randomUUID();
   myLibrary.push(newBook);
-
   displayBooks();
 }
 
@@ -52,6 +58,7 @@ function displayBooks ()
 
         const bookTitle=document.createElement("h3");
         bookTitle.textContent=book.title;
+        bookTitle.classList.add("book-title");
         bookCard.appendChild(bookTitle);
 
         const bookAuthor=document.createElement("p");
@@ -66,21 +73,21 @@ function displayBooks ()
         bookLanguage.textContent=`Language: ${book.language}`;
         bookCard.appendChild(bookLanguage);
 
-        const bookStatus=document.createElement("p");
+        const bookStatusBtn=document.createElement("button");
+        bookStatusBtn.classList.add("status-btn");
         if (book.isRead) {
-            bookStatus.textContent = "Status: Read";
+            bookStatusBtn.textContent = "Read";
+            bookStatusBtn.classList.add('is-read');
         } else {
-            bookStatus.textContent = "Status: Not Read Yet"
+            bookStatusBtn.textContent = "Not Read";
+            bookStatusBtn.classList.add('unread');
         }
-        bookCard.appendChild(bookStatus);
+        bookCard.appendChild(bookStatusBtn);
 
         const deleteBtn=document.createElement("button");
         deleteBtn.textContent="Remove";
+        deleteBtn.classList.add("remove-btn");
         bookCard.appendChild(deleteBtn);
-
-        const toggleBtn=document.createElement("button");
-        toggleBtn.textContent="Change Read Status";
-        bookCard.appendChild(toggleBtn);
 
         //add bookCart to container
         container.appendChild(bookCard);
@@ -90,8 +97,10 @@ function displayBooks ()
             deleteBook(book.ID);
         });
 
-        toggleBtn.addEventListener('click', () => {
+        bookStatusBtn.addEventListener('click', () => {
             toggleReadStatus(book.ID);
+
+
         });
     });
 }

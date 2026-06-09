@@ -1,0 +1,276 @@
+@font-face {
+    font-family: 'Comfortaa';
+    src: url('Comfortaa-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900 ;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Moonless';
+    src: url('Moonless.woff2') format('woff2');
+}
+
+
+
+:root {
+    --hdr-color: #264653;
+    --cont-color: #2a9d8f;
+    --c1-color: #e9c46a;
+    --c2-color: #f4a261;
+    --btn-color: #e76f51;
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /*outline: 1px solid red;*/
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--cont-color); 
+    font-family: 'Comfortaa', sans-serif;
+    
+    
+}
+
+header {
+    
+    background-color: var(--hdr-color);
+    min-height: 23vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+}
+
+header h1 {
+    color: var(--c1-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Comfortaa', sans-serif;
+    font-weight: 700; /* Nice and thick for a beach headline */
+    font-size: 2.5rem;
+    letter-spacing: -0.5px;
+
+    text-shadow: 
+        1px 1px 0px var(--cont-color),
+        2px 2px 0px var(--cont-color),
+        3px 3px 0px var(--cont-color),
+        4px 4px 0px var(--cont-color);
+}
+
+button {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 25px; /* Makes them rounded like smooth beach stones */
+    cursor: pointer;
+    transition: all 0.3s ease; /* Smooth transition when hovering */
+}
+
+#new-book-btn {
+    padding: 16px 40px;
+    color: var(--hdr-color); 
+    background-color: var(--c2-color); /* Warm beach sand background */
+    border-radius: 12px; /* Slightly boxier, like a retro wooden surf sign */
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Snappy ocean pop animation */
+}
+
+#new-book-btn:hover, #submit-btn:hover, #cancel-btn:hover, .status-btn:hover, .remove-btn:hover {
+    background-color: var(--c1-color);
+    font-weight: 900;
+    box-shadow: 
+        inset 0 0 0 3px var(--cont-color),
+        0 8px 16px rgba(38, 70, 83, 0.3);
+    transform: translateY(-4px);
+}
+
+main {
+    background-color: var(--cont-color);    
+}
+
+dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    border: none;
+    border-radius: 16px;
+    
+    /* Vibe: Soft sandy background with a pop of sun yellow border */
+    background-color: var(--hdr-color); 
+    border: 3px solid var(--c1-color); 
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+
+}
+
+dialog::backdrop {
+    background-color: rgba(92, 164, 192, 0.7); 
+    backdrop-filter: blur(4px);
+}
+
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+    font-family: 'Comfortaa', sans-serif;
+
+    color: white;
+}
+
+dialog h2 {
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: row;       /* Puts label and input on the same line */
+    align-items: center;       /* Perfectly centers the text vertically with the box */
+    justify-content: space-between;
+    gap: 10px; /* Pushes label to the left, input to the right */
+    width: 100%;
+}
+
+.form-group label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    width: 100px;
+    flex-shrink: 0;
+}
+
+.form-group input {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 5px;
+}
+
+.form-group input:focus {
+     background-color: #fddb86;
+    transform: translateY(-2px);
+}
+
+.form-group input:hover {
+    border: 2px solid var(--cont-color);
+    transform: translateY(-2px);
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: row;       /* Puts label and input on the same line */
+    align-items: center; 
+    justify-content: flex-start;      /* Perfectly centers the text vertically with the box */
+}
+
+.checkbox-group input {
+    width: min-content;
+    padding: 0;
+}
+
+.checkbox-group label {
+    width: 100%;
+    flex-shrink: 0;
+
+}
+
+.form-buttons {
+    display: flex;
+    flex-direction: row;       /* Puts label and input on the same line */
+    align-items: center;       /* Perfectly centers the text vertically with the box */
+    justify-content: center;
+    gap: 20px; /* Pushes label to the left, input to the right */
+}
+
+#submit-btn, #cancel-btn, .remove-btn {
+    padding: 10px 20px;
+    color: var(--hdr-color); 
+    background-color: var(--c2-color);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#library-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: clamp(25px, 28px, 30px);
+    padding: clamp(30px, 35px, 40px);
+}
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;  
+    
+    background-color: var(--btn-color);
+    /*border: 3px solid var(--c1-color);*/
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(38, 70, 83, 0.1);
+    border-bottom: 5px solid var(--c2-color);
+    border-right: 5px solid var(--c2-color);
+
+    color: var(--hdr-color  );
+
+    position: relative;
+}
+
+.book-title {
+    color: var(--c1-color);
+    padding-top: 23px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600; /* Nice and thick for a beach headline */
+    font-size: clamp(1.2rem, 1.7rem, 2.2rem);
+    letter-spacing: -0.5px;
+
+    text-shadow: 
+        1px 1px 0px var(--cont-color),
+        2px 2px 0px var(--cont-color),
+        3px 3px 0px var(--cont-color),
+        4px 4px 0px var(--cont-color);
+}
+
+.status-btn {
+    position: absolute;
+    top: 0;
+    right: 20px;
+    padding: 8px 12px;
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    border-radius: 0 0 8px 8px; /* Rounded only on the bottom like a ribbon hang */
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.status-btn.is-read {
+    background-color: var(--c1-color);
+    color: var(--hdr-color);
+    
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.status-btn.unread {
+    background-color: white;
+    color: var(--cont-color);
+}

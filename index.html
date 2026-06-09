@@ -10,11 +10,13 @@
 
 <body>
     <header>
-        <button id="new-book">New Book</button>
+        <h1>My Library</h1>
+
+        <button id="new-book-btn">New Book</button>
 
         <dialog id="book-modal">
             <form id="form-modal">
-                <h2>Add A New Book</h2>
+                <h2>ADD A NEW BOOK</h2>
 
                 <div class="form-group">
                     <label for="book-title">Title:</label>
@@ -27,7 +29,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="number-pages">Number of Pages:</label>
+                    <label for="number-pages">No of Pages:</label>
                     <input type="number" id="number-pages" name="Pages">
                 </div>
 
@@ -50,7 +52,10 @@
     </header>
     
     <main>
-        <div id="library-container"></div>
+        <div id="library-container">
+
+        </div>
+
     </main>
 </body>
 </html>
