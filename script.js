@@ -7,14 +7,16 @@ const bookForm=document.querySelector("#form-modal");
 const bookDialog=document.querySelector("#book-modal");
 
 //Object Constructor
-function Book(title, author, pages, language, isRead, ID) 
-{
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.language = language;
-    this.isRead = isRead;
-    this.ID=ID;
+class Book {
+    constructor (title, author, pages, language, isRead, ID) 
+        {
+            this.title = title;
+            this.author = author;
+            this.pages = pages;
+            this.language = language;
+            this.isRead = isRead;
+            this.ID=ID;
+        }
 }
 
 const myLibrary = [
